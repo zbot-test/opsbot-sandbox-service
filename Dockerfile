@@ -1,6 +1,6 @@
 FROM node:22-alpine
 WORKDIR /app
-COPY svc-20261211052150/package.json svc-20261211052150/package-lock.json ./
+COPY svc-20261212051949/package.json svc-20261212051949/package-lock.json ./
 RUN npm ci --omit=dev
 COPY index.js ./
 CMD ["node", "index.js"]
