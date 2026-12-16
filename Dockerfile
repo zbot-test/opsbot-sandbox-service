@@ -1,6 +1,7 @@
-FROM node:22-alpine
+# Inspector marks newer Alpine releases UNSUPPORTED_OS and scans nothing, so the vulnerable lodash never becomes a finding.
+FROM node:22-bookworm-slim
 WORKDIR /app
-COPY svc-20261216155707/package.json svc-20261216155707/package-lock.json ./
+COPY svc-20261216230613/package.json svc-20261216230613/package-lock.json ./
 RUN npm ci --omit=dev
 COPY index.js ./
 CMD ["node", "index.js"]
